@@ -323,8 +323,9 @@ func nativeStart() {
 			notifier.IntrospectDataStatusNotifierItem,
 		},
 	}
-	err = conn.Export(introspect.NewIntrospectable(&node), path,
-		"org.freedesktop.DBus.Introspectable")
+	err = conn.ExportMethodTable(map[string]interface{}{
+		"Introspect": introspect.NewIntrospectable(&node).Introspect,
+	}, path, "org.freedesktop.DBus.Introspectable")
 	if err != nil {
 		log.Printf("systray error: failed to export node introspection: %s\n", err)
 		return
@@ -337,8 +338,9 @@ func nativeStart() {
 			menu.IntrospectDataDbusmenu,
 		},
 	}
-	err = conn.Export(introspect.NewIntrospectable(&menuNode), menuPath,
-		"org.freedesktop.DBus.Introspectable")
+	err = conn.ExportMethodTable(map[string]interface{}{
+		"Introspect": introspect.NewIntrospectable(&menuNode).Introspect,
+	}, menuPath, "org.freedesktop.DBus.Introspectable")
 	if err != nil {
 		log.Printf("systray error: failed to export menu node introspection: %s\n", err)
 		return
